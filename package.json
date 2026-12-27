@@ -1,0 +1,9 @@
+{
+  "name": "anshyt-gaming",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ANSHYT browser fighting game starter with 2v2 rooms and APK library",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1", "multer": "^1.4.5-lts.1"}
+}
