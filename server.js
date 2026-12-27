@@ -14,6 +14,15 @@ const uploadDir = path.join(ROOT, 'uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
 app.use(express.json({ limit: '32kb' }));
 app.use(express.static(path.join(ROOT, 'public')));
+app.get('/', (_req, res) => {
+  const indexPath = path.join(ROOT, 'public', 'index.html');
+
+  if (!fs.existsSync(indexPath)) {
+    return res.status(404).send('ERROR: public/index.html file not found');
+  }
+
+  res.sendFile(indexPath);
+});
 app.use('/downloads', express.static(uploadDir, { dotfiles: 'deny', index: false }));
 
 const storage = multer.diskStorage({
